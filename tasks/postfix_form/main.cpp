@@ -11,25 +11,25 @@ using namespace std;
 bool IsTheStringValid(const string& str) {
     if (str.empty()) return false;
 
-    int brackets = 0;
+    int skobki = 0;
     bool expectOperand = true;
 
     for (size_t i = 0; i < str.size(); i++) {
         char c = str[i];
 
-        if (isspace(static_cast<unsigned char>(c))) continue;
+        if (c == ' ') continue;
 
-        if (isdigit(static_cast<unsigned char>(c)) || c == '.') {
+        if (isdigit(c) || c == '.') {
             if (!expectOperand) return false;
 
             bool dot = false;
             bool hasDigit = false;
 
             while (i < str.size() &&
-                   (isdigit(static_cast<unsigned char>(str[i])) ||
+                   (isdigit(str[i]) ||
                     str[i] == '.')) {
 
-                if (isdigit(static_cast<unsigned char>(str[i]))) {
+                if (isdigit((str[i]))) {
                     hasDigit = true;
                 }
                 else {
@@ -50,14 +50,14 @@ bool IsTheStringValid(const string& str) {
         if (c == '(') {
             if (!expectOperand) return false;
 
-            brackets++;
+            skobki++;
             continue;
         }
 
         if (c == ')') {
-            if (expectOperand || brackets == 0) return false;
+            if (expectOperand || skobki == 0) return false;
 
-            brackets--;
+            skobki--;
             expectOperand = false;
             continue;
         }
@@ -76,7 +76,7 @@ bool IsTheStringValid(const string& str) {
         return false;
     }
 
-    return brackets == 0 && !expectOperand;
+    return skobki == 0 && !expectOperand;
 }
 
 int GetPriority(char c) {
@@ -110,11 +110,11 @@ string ConvertPrefixToPostfix(const string& s1) {
     for (size_t i = 0; i < s1.size(); i++) {
         char c = s1[i];
 
-        if (isspace(static_cast<unsigned char>(c))) continue;
+        if (c == ' ') continue;
 
-        if (isdigit(static_cast<unsigned char>(c)) || c == '.') {
+        if ((isdigit(c)) || c == '.') {
             while (i < s1.size() &&
-                   (isdigit(static_cast<unsigned char>(s1[i])) ||
+                   (isdigit(s1[i]) ||
                     s1[i] == '.')) {
 
                 result += s1[i];
